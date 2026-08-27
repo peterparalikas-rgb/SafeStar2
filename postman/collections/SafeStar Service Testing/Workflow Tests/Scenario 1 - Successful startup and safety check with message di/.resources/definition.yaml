@@ -1,0 +1,33 @@
+$kind: collection
+name: Scenario 1 - Successful startup and safety check with message display for
+  existing driver and vehicle
+scripts:
+  - type: http:afterResponse
+    code: |
+      pm.test("Status code is one of the expected values", () => {
+          // Define an array of acceptable status codes
+          const expectedStatusCodes = [200, 201];
+
+          // Assert that the actual response code is included in the expectedStatusCodes array
+          pm.expect(pm.response.code).to.be.oneOf(expectedStatusCodes);
+      });
+    language: text/javascript
+    packages:
+      "@postvehicle-enterprise-team-f3a0495a-df08-4b3b-9d29-0effa237/qa_workshop_package":
+        id: 01a03eb8-efa0-7670-990c-45dcaf8324bb
+order: 761
+description: "End-to-end workflow test covering the happy path for a driver
+  startup and safety check sequence. The scenario walks through four ordered
+  stages: (1) Setup — authenticates by setting a JWT token; (2) Existing driver
+  starts vehicle and initializes SafeStar with app — confirms that both the
+  driver and vehicle already have safety profiles registered in the SafeStar
+  Service; (3) Vehicle safety scan is kicked off and job is polled until
+  complete — runs an asynchronous safety scan against the driver-vehicle
+  pairing, polls until the job finishes, updates the vehicle profile with the
+  scan results, and then retrieves the personalized Driver Message to display to
+  the driver; (4) Driver ends trip and turns off vehicle trigger driver safety
+  metrics update — updates the driver's safety metrics with data from the
+  completed trip; and (5) Teardown — clears the JWT token. All requests in this
+  scenario are expected to succeed, validating the core SafeStar happy-path flow
+  from app initialization through to message display and post-trip metric
+  recording."
